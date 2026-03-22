@@ -1,0 +1,10 @@
+node_modules/
+.env
+.env.*
+.DS_Store
+dist/
+.idea/
+.vscode/
+*.local
+auth_keys.json
+package-lock.json

@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <script>window.location.href = '/auth.html';</script>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>RyzeCV - Premium AI Resume Suite</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-primary": "#00287d",
+                        "on-tertiary-fixed": "#181a30",
+                        "primary-fixed": "#dce1ff",
+                        "tertiary-fixed": "#e0e0ff",
+                        "primary": "#b6c4ff",
+                        "inverse-on-surface": "#313031",
+                        "tertiary-container": "#6f708b",
+                        "surface-tint": "#b6c4ff",
+                        "on-tertiary-container": "#faf7ff",
+                        "on-surface": "#e5e2e3",
+                        "secondary-container": "#7701d0",
+                        "on-tertiary": "#2d2f46",
+                        "error-container": "#93000a",
+                        "primary-container": "#4169e1",
+                        "on-error": "#690005",
+                        "outline-variant": "#434654",
+                        "on-background": "#e5e2e3",
+                        "on-secondary-fixed-variant": "#6700b5",
+                        "on-secondary": "#480081",
+                        "secondary-fixed": "#efdbff",
+                        "tertiary-fixed-dim": "#c4c4e2",
+                        "surface-container-low": "#1c1b1c",
+                        "surface-container-highest": "#353436",
+                        "on-error-container": "#ffdad6",
+                        "error": "#ffb4ab",
+                        "surface-container-lowest": "#0e0e0f",
+                        "surface-container": "#201f20",
+                        "on-secondary-fixed": "#2c0051",
+                        "on-primary-container": "#f8f7ff",
+                        "inverse-surface": "#e5e2e3",
+                        "inverse-primary": "#2854cc",
+                        "tertiary": "#c4c4e2",
+                        "secondary": "#dcb8ff",
+                        "on-primary-fixed": "#00164e",
+                        "surface": "#131314",
+                        "secondary-fixed-dim": "#dcb8ff",
+                        "on-primary-fixed-variant": "#003baf",
+                        "surface-variant": "#353436",
+                        "surface-container-high": "#2a2a2b",
+                        "surface-bright": "#3a393a",
+                        "primary-fixed-dim": "#b6c4ff",
+                        "on-secondary-container": "#dcb7ff",
+                        "on-surface-variant": "#c4c5d6",
+                        "on-tertiary-fixed-variant": "#43455e",
+                        "surface-dim": "#131314",
+                        "outline": "#8e909f",
+                        "background": "#131314"
+                    },
+                    fontFamily: {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+    <style>
+        .glass-card {
+            background: rgba(42, 42, 43, 0.4);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(142, 144, 159, 0.1);
+        }
+        .premium-gradient {
+            background: linear-gradient(135deg, #4169E1 0%, #7701D0 100%);
+        }
+        .active-glow {
+            box-shadow: 0 0 20px rgba(65, 105, 225, 0.2);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .fill-icon {
+            font-variation-settings: 'FILL' 1;
+        }
+        
+        /* For Webkit Browsers */
+        body::-webkit-scrollbar { display: none; }
+        html { scrollbar-width: none; }
+        body { -ms-overflow-style: none; min-height: auto !important; }
+
+        @keyframes sway-up {
+            0% { transform: translateY(20px) translateX(0) scale(0); opacity: 0; }
+            10% { opacity: 0.8; transform: translateY(-10vh) translateX(-15px) scale(1.2); }
+            50% { opacity: 0.6; transform: translateY(-50vh) translateX(20px) scale(0.8); }
+            90% { opacity: 0.1; transform: translateY(-90vh) translateX(-10px) scale(0.6); }
+            100% { transform: translateY(-110vh) translateX(0) scale(0.2); opacity: 0; }
+        }
+        .flow-particle {
+            position: absolute;
+            bottom: -20px;
+            border-radius: 50%;
+            pointer-events: none;
+            animation: sway-up linear infinite;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body selection:bg-primary-container/30">
+
+<!-- SideNavBar -->
+<!-- SideNavBar -->
+<aside class="h-screen w-64 fixed left-0 top-0 flex flex-col bg-[#0A1128] dark:bg-[#0A1128] z-50 border-r border-outline-variant/10 shadow-[4px_0_24px_rgba(0,0,0,0.3)] overflow-hidden">
+    <!-- Particles Engine -->
+    <div id="particles-wrapper" class="absolute inset-0 z-0 pointer-events-none"></div>
+
+    <div class="relative z-10 px-6 py-6 font-headline flex items-center gap-3">
+        <div class="w-8 h-8 text-primary">
+            <svg fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                <path d="M42.1739 20.1739L27.8261 5.82609C29.1366 7.13663 28.3989 10.1876 26.2002 13.7654C24.8538 15.9564 22.9595 18.3449 20.6522 20.6522C18.3449 22.9595 15.9564 24.8538 13.7654 26.2002C10.1876 28.3989 7.13663 29.1366 5.82609 27.8261L20.1739 42.1739C21.4845 43.4845 24.5355 42.7467 28.1133 40.548C30.3042 39.2016 32.6927 37.3073 35 35C37.3073 32.6927 39.2016 30.3042 40.548 28.1133C42.7467 24.5355 43.4845 21.4845 42.1739 20.1739Z" fill="url(#logo-gradient)"></path>
+                <defs><linearGradient id="logo-gradient" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse"><stop stop-color="#b6c4ff"/><stop offset="1" stop-color="#dcb8ff"/></linearGradient></defs>
+            </svg>
+        </div>
+        <div>
+            <div class="text-xl font-bold tracking-tighter text-[#E5E2E3]">RyzeCV</div>
+            <span class="block text-[10px] font-medium tracking-widest text-primary uppercase mt-0.5">Premium AI Suite</span>
+        </div>
+    </div>
+    <div class="relative z-10 px-3 mb-8 mt-2">
+        <button class="w-full premium-gradient text-on-primary-container font-headline font-bold py-3 px-4 rounded-xl flex items-center justify-center gap-2 transition-transform hover:scale-[1.02] active:scale-95 shadow-lg shadow-primary-container/20">
+            <span class="material-symbols-outlined text-sm">add</span>
+            Create Resume
+        </button>
+    </div>
+    <nav class="relative z-10 flex flex-col h-full py-2 space-y-1">
+        <!-- Dashboard - Active -->
+        <a class="text-[#E5E2E3] bg-[#2A2A2B] rounded-lg mx-3 px-4 py-3 font-bold flex items-center gap-3 transition-all active-glow" href="/dashboard.html">
+            <span class="material-symbols-outlined text-primary fill-icon">dashboard</span>
+            <span class="font-headline tracking-tight">Dashboard</span>
+        </a>
+        <a class="text-[#9BA1A6] hover:text-[#E5E2E3] hover:bg-[#2A2A2B] px-4 py-3 mx-3 transition-all rounded-lg flex items-center gap-3 group" href="#">
+            <span class="material-symbols-outlined group-hover:text-primary transition-colors">description</span>
+            <span class="font-headline font-semibold tracking-tight">My Resumes</span>
+        </a>
+        <a class="text-[#9BA1A6] hover:text-[#E5E2E3] hover:bg-[#2A2A2B] px-4 py-3 mx-3 transition-all rounded-lg flex items-center gap-3 group" href="#">
+            <span class="material-symbols-outlined group-hover:text-primary transition-colors">layers</span>
+            <span class="font-headline font-semibold tracking-tight">Templates</span>
+        </a>
+        <a class="text-[#9BA1A6] hover:text-[#E5E2E3] hover:bg-[#2A2A2B] px-4 py-3 mx-3 transition-all rounded-lg flex items-center gap-3 group" href="#">
+            <span class="material-symbols-outlined group-hover:text-primary transition-colors">auto_fix_high</span>
+            <span class="font-headline font-semibold tracking-tight">Job Tailor</span>
+        </a>
+        <a class="text-[#9BA1A6] hover:text-[#E5E2E3] hover:bg-[#2A2A2B] px-4 py-3 mx-3 transition-all rounded-lg flex items-center gap-3 group" href="#">
+            <span class="material-symbols-outlined group-hover:text-primary transition-colors">psychology</span>
+            <span class="font-headline font-semibold tracking-tight">AI Review</span>
+        </a>
+        <div class="mt-auto pb-6">
+            <a class="text-[#9BA1A6] hover:text-[#E5E2E3] hover:bg-[#2A2A2B] px-4 py-3 mx-3 transition-all rounded-lg flex items-center gap-3 group" href="/index.html">
+                <span class="material-symbols-outlined group-hover:text-primary transition-colors">logout</span>
+                <span class="font-headline font-semibold tracking-tight">Log Out</span>
+            </a>
+            <a class="text-[#9BA1A6] hover:text-[#E5E2E3] hover:bg-[#2A2A2B] px-4 py-3 mx-3 transition-all rounded-lg flex items-center gap-3 group" href="#">
+                <span class="material-symbols-outlined group-hover:text-primary transition-colors">settings</span>
+                <span class="font-headline font-semibold tracking-tight">Settings</span>
+            </a>
+        </div>
+    </nav>
+</aside>
+
+<!-- Main Content Canvas -->
+<main class="ml-64 min-h-screen">
+    <!-- TopAppBar -->
+    <header class="fixed top-0 right-0 w-[calc(100%-16rem)] h-16 z-40 bg-[#131314]/80 backdrop-blur-xl flex justify-between items-center px-8 border-b border-outline-variant/10">
+        <div class="flex items-center gap-2">
+            <!-- Space empty as we have logo on the sidebar, could show breadcrumbs -->
+            <span class="font-headline font-bold text-on-surface text-lg">Dashboard</span>
+        </div>
+        <div class="flex items-center gap-6">
+            <div class="flex items-center gap-4">
+                <div class="flex items-center gap-3 pl-4">
+                    <img alt="User profile icon" class="w-8 h-8 rounded-full bg-surface-container-high border border-outline-variant/50" data-alt="Close up portrait of a professional user avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD6LCuOH5fekdIg9R4eBBL0CrdVLQ40IGAafMTGif36R09ugcxDSChVfggrOUQCQr1R7Ia8THafMNQffqlJWL_Nte5MmZQhVYcUrNCA3dfjGFuzqqcmVMVliSqxp04bxK0oL_T489xlYU6VqxnG4kOmuPXruMhvSHH6Kt6FLXjdFPDlEjZT3-H9zqUyYGph4Ji37JlpnguPX4n6qySyaSh7TQjSU7rlzKPz6GkXthVEhw8SXr7h0BRqacyMlIv3q7bqZyE-EyYq4W8X"/>
+                    <span class="font-headline font-semibold text-sm">Alexander</span>
+                    <span class="material-symbols-outlined text-on-surface-variant cursor-pointer" data-icon="expand_more">expand_more</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Content -->
+    <div class="pt-24 px-10 pb-12 space-y-12">
+        <!-- Hero Header -->
+        <section class="space-y-1">
+            <h1 class="text-4xl font-headline font-extrabold tracking-tight text-on-surface mb-2">
+                Welcome back, <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-500">Alexander</span> 👋
+            </h1>
+            <p class="text-on-surface-variant font-body text-lg">
+                Here's what's happening with your resumes today.
+            </p>
+        </section>
+
+        <!-- Stats Grid (Bento Style) -->
+        <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="glass-card p-6 rounded-xl flex flex-col justify-between h-40 group hover:bg-surface-container-high/60 transition-all duration-300">
+                <div class="flex justify-between items-start">
+                    <span class="text-on-surface-variant font-label text-xs font-bold uppercase tracking-wider">Total Resumes</span>
+                    <span class="material-symbols-outlined text-primary bg-primary/10 p-2 rounded-lg">description</span>
+                </div>
+                <div class="text-4xl font-headline font-bold">12</div>
+            </div>
+            
+            <div class="glass-card p-6 rounded-xl flex flex-col justify-between h-40 group hover:bg-surface-container-high/60 transition-all duration-300">
+                <div class="flex justify-between items-start">
+                    <span class="text-on-surface-variant font-label text-xs font-bold uppercase tracking-wider">Avg Score</span>
+                    <span class="material-symbols-outlined text-secondary bg-secondary/10 p-2 rounded-lg">analytics</span>
+                </div>
+                <div class="flex items-baseline gap-2">
+                    <span class="text-4xl font-headline font-bold">84%</span>
+                    <span class="text-primary text-xs font-bold flex items-center"><span class="material-symbols-outlined text-sm">trending_up</span> +3%</span>
+                </div>
+            </div>
+            
+            <div class="glass-card p-6 rounded-xl flex flex-col justify-between h-40 group hover:bg-surface-container-high/60 transition-all duration-300">
+                <div class="flex justify-between items-start">
+                    <span class="text-on-surface-variant font-label text-xs font-bold uppercase tracking-wider">Tailored Items</span>
+                    <span class="material-symbols-outlined text-tertiary bg-tertiary/10 p-2 rounded-lg">auto_fix_high</span>
+                </div>
+                <div class="text-4xl font-headline font-bold">8</div>
+            </div>
+            
+            <div class="glass-card p-6 rounded-xl flex flex-col justify-between h-40 group hover:bg-surface-container-high/60 transition-all duration-300">
+                <div class="flex justify-between items-start">
+                    <span class="text-on-surface-variant font-label text-xs font-bold uppercase tracking-wider">Total Downloads</span>
+                    <span class="material-symbols-outlined text-on-surface bg-surface-container-highest p-2 rounded-lg">download</span>
+                </div>
+                <div class="text-4xl font-headline font-bold">24</div>
+            </div>
+        </section>
+
+        <!-- Main Workspace Layout -->
+        <div class="grid grid-cols-12 gap-10">
+            <!-- Recent Activity (Left Column) -->
+            <section class="col-span-12 lg:col-span-8 space-y-6">
+                <div class="flex items-center justify-between">
+                    <h2 class="text-xl font-headline font-bold">Recent Resumes</h2>
+                    <button class="text-primary text-sm font-semibold hover:underline">View all</button>
+                </div>
+                
+                <div class="space-y-4">
+                    <!-- Resume Item 1 -->
+                    <div class="bg-surface-container-low rounded-xl p-5 flex items-center justify-between group hover:bg-surface-container hover:translate-x-1 transition-all duration-300 cursor-pointer border border-transparent hover:border-outline-variant/10">
+                        <div class="flex items-center gap-5">
+                            <div class="w-12 h-16 bg-surface-container-highest rounded flex items-center justify-center overflow-hidden border border-outline-variant/20 shadow-inner group-hover:shadow-primary/10 transition-shadow">
+                                <div class="w-8 h-10 bg-on-surface/5 rounded-sm"></div>
+                            </div>
+                            <div>
+                                <h3 class="font-headline font-bold text-on-surface group-hover:text-primary transition-colors">Senior Product Designer</h3>
+                                <p class="text-on-surface-variant text-sm flex items-center gap-2">
+                                    <span class="material-symbols-outlined text-xs">calendar_today</span> Edited 2 hours ago
+                                </p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-8">
+                            <div class="flex flex-col items-end">
+                                <span class="text-[10px] font-bold text-on-surface-variant uppercase tracking-tighter">Score</span>
+                                <div class="px-3 py-1 bg-primary/10 text-primary border border-primary/20 rounded-full text-xs font-bold">92%</div>
+                            </div>
+                            <div class="flex gap-2 bg-background/50 p-1.5 rounded-xl opacity-0 scale-95 group-hover:opacity-100 group-hover:scale-100 transition-all origin-right">
+                                <button class="p-2 text-on-surface-variant rounded-lg hover:bg-primary-container/20 hover:text-primary transition-colors">
+                                    <span class="material-symbols-outlined text-xl">edit</span>
+                                </button>
+                                <button class="p-2 text-on-surface-variant rounded-lg hover:bg-primary-container/20 hover:text-primary transition-colors">
+                                    <span class="material-symbols-outlined text-xl">download</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Resume Item 2 -->
+                    <div class="bg-surface-container-low rounded-xl p-5 flex items-center justify-between group hover:bg-surface-container hover:translate-x-1 transition-all duration-300 cursor-pointer border border-transparent hover:border-outline-variant/10">
+                        <div class="flex items-center gap-5">
+                            <div class="w-12 h-16 bg-surface-container-highest rounded flex items-center justify-center overflow-hidden border border-outline-variant/20 shadow-inner group-hover:shadow-secondary/10 transition-shadow">
+                                <div class="w-8 h-10 bg-on-surface/5 rounded-sm"></div>
+                            </div>
+                            <div>
+                                <h3 class="font-headline font-bold text-on-surface group-hover:text-secondary transition-colors">Marketing Manager - Nike</h3>
+                                <p class="text-on-surface-variant text-sm flex items-center gap-2">
+                                    <span class="material-symbols-outlined text-xs">calendar_today</span> Edited yesterday
+                                </p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-8">
+                            <div class="flex flex-col items-end">
+                                <span class="text-[10px] font-bold text-on-surface-variant uppercase tracking-tighter">Score</span>
+                                <div class="px-3 py-1 bg-secondary/10 text-secondary border border-secondary/20 rounded-full text-xs font-bold">78%</div>
+                            </div>
+                            <div class="flex gap-2 bg-background/50 p-1.5 rounded-xl opacity-0 scale-95 group-hover:opacity-100 group-hover:scale-100 transition-all origin-right">
+                                <button class="p-2 text-on-surface-variant rounded-lg hover:bg-secondary-container/20 hover:text-secondary transition-colors">
+                                    <span class="material-symbols-outlined text-xl">edit</span>
+                                </button>
+                                <button class="p-2 text-on-surface-variant rounded-lg hover:bg-secondary-container/20 hover:text-secondary transition-colors">
+                                    <span class="material-symbols-outlined text-xl">download</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Resume Item 3 -->
+                    <div class="bg-surface-container-low rounded-xl p-5 flex items-center justify-between group hover:bg-surface-container hover:translate-x-1 transition-all duration-300 cursor-pointer border border-transparent hover:border-outline-variant/10">
+                        <div class="flex items-center gap-5">
+                            <div class="w-12 h-16 bg-surface-container-highest rounded flex items-center justify-center overflow-hidden border border-outline-variant/20 shadow-inner group-hover:shadow-tertiary/10 transition-shadow">
+                                <div class="w-8 h-10 bg-on-surface/5 rounded-sm"></div>
+                            </div>
+                            <div>
+                                <h3 class="font-headline font-bold text-on-surface group-hover:text-tertiary transition-colors">Full-Stack Engineer</h3>
+                                <p class="text-on-surface-variant text-sm flex items-center gap-2">
+                                    <span class="material-symbols-outlined text-xs">calendar_today</span> Edited 4 days ago
+                                </p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-8">
+                            <div class="flex flex-col items-end">
+                                <span class="text-[10px] font-bold text-on-surface-variant uppercase tracking-tighter">Score</span>
+                                <div class="px-3 py-1 bg-tertiary/10 text-tertiary border border-tertiary/20 rounded-full text-xs font-bold">85%</div>
+                            </div>
+                            <div class="flex gap-2 bg-background/50 p-1.5 rounded-xl opacity-0 scale-95 group-hover:opacity-100 group-hover:scale-100 transition-all origin-right">
+                                <button class="p-2 text-on-surface-variant rounded-lg hover:bg-tertiary-container/20 hover:text-tertiary transition-colors">
+                                    <span class="material-symbols-outlined text-xl">edit</span>
+                                </button>
+                                <button class="p-2 text-on-surface-variant rounded-lg hover:bg-tertiary-container/20 hover:text-tertiary transition-colors">
+                                    <span class="material-symbols-outlined text-xl">download</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Quick Actions (Right Column) -->
+            <aside class="col-span-12 lg:col-span-4 space-y-6">
+                <h2 class="text-xl font-headline font-bold">Quick Tools</h2>
+                <div class="grid grid-cols-1 gap-4">
+                    <button class="group bg-surface-container-low hover:bg-surface-container-high p-5 rounded-xl flex items-center gap-4 transition-all border border-outline-variant/10 text-left">
+                        <div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center group-hover:scale-110 group-hover:bg-primary/20 transition-all">
+                            <span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">add_circle</span>
+                        </div>
+                        <div>
+                            <div class="font-bold font-headline group-hover:text-primary transition-colors">New Resume</div>
+                            <div class="text-xs text-on-surface-variant mt-0.5">Start with a premium template</div>
+                        </div>
+                    </button>
+                    
+                    <button class="group bg-surface-container-low hover:bg-surface-container-high p-5 rounded-xl flex items-center gap-4 transition-all border border-outline-variant/10 text-left">
+                        <div class="w-12 h-12 rounded-full bg-secondary/10 flex items-center justify-center group-hover:scale-110 group-hover:bg-secondary/20 transition-all">
+                            <span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">auto_fix_high</span>
+                        </div>
+                        <div>
+                            <div class="font-bold font-headline group-hover:text-secondary transition-colors">Tailor for Job</div>
+                            <div class="text-xs text-on-surface-variant mt-0.5">Match a specific job description</div>
+                        </div>
+                    </button>
+                    
+                    <button class="group bg-surface-container-low hover:bg-surface-container-high p-5 rounded-xl flex items-center gap-4 transition-all border border-outline-variant/10 text-left">
+                        <div class="w-12 h-12 rounded-full bg-tertiary/10 flex items-center justify-center group-hover:scale-110 group-hover:bg-tertiary/20 transition-all">
+                            <span class="material-symbols-outlined text-tertiary" style="font-variation-settings: 'FILL' 1;">mail</span>
+                        </div>
+                        <div>
+                            <div class="font-bold font-headline group-hover:text-tertiary transition-colors">AI Cover Letter</div>
+                            <div class="text-xs text-on-surface-variant mt-0.5">Generate a matching letter</div>
+                        </div>
+                    </button>
+                    
+                    <!-- Import Card -->
+                    <div class="p-6 rounded-2xl bg-gradient-to-br from-surface-container-low to-surface-container-lowest border border-outline-variant/10 relative overflow-hidden group hover:border-primary/30 transition-colors mt-2">
+                        <div class="absolute -right-4 -bottom-4 opacity-[0.03] group-hover:opacity-10 group-hover:scale-110 group-hover:rotate-12 transition-all duration-700">
+                            <span class="material-symbols-outlined text-9xl text-primary" style="font-variation-settings: 'opsz' 48, 'FILL' 1;">rocket_launch</span>
+                        </div>
+                        <h4 class="font-headline font-bold text-on-surface mb-2 relative z-10">Import from LinkedIn</h4>
+                        <p class="text-xs text-on-surface-variant mb-6 leading-relaxed relative z-10">Instantly sync your professional data and get a base resume in seconds.</p>
+                        <button class="text-sm font-bold text-primary flex items-center gap-1 group/btn relative z-10 px-4 py-2 rounded-lg bg-primary/10 hover:bg-primary/20 transition-colors">
+                            Connect Now
+                            <span class="material-symbols-outlined text-sm group-hover/btn:translate-x-1 transition-transform ml-1">arrow_forward</span>
+                        </button>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </div>
+</main>
+<script>
+    const wrapper = document.getElementById('particles-wrapper');
+    const particleCount = 20;
+    for (let i = 0; i < particleCount; i++) {
+        const p = document.createElement('div');
+        p.className = 'flow-particle';
+        const size = Math.random() * 4 + 2;
+        p.style.width = `${size}px`;
+        p.style.height = `${size}px`;
+        p.style.background = '#60A5FA';
+        p.style.boxShadow = '0 0 12px #60A5FA, 0 0 24px #60A5FA';
+        p.style.left = `${Math.random() * 100}%`;
+        const duration = Math.random() * 12 + 8;
+        const delay = Math.random() * -20;
+        p.style.animationDuration = `${duration}s`;
+        p.style.animationDelay = `${delay}s`;
+        wrapper.appendChild(p);
+    }
+</script>
+</body>
+</html>
